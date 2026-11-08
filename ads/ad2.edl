@@ -1,9 +1,9 @@
-# source                  start  len   caption
-ads/raw/y2-red.mp4        0.0    2.50  a2-01
-ads/raw/y2-red.mp4        2.50   2.50  a2-02
-ads/raw/y3-shock.mp4      1.2    3.55  a2-03
-ads/raw/y3-shock.mp4      4.75   3.29  a2-04
-ads/site/app-map.mp4      0.0    2.50  a2-05
-ads/site/app-map.mp4      2.50   3.16  end-01
-ads/site/app-map.mp4      5.66   2.50  end-02
-ads/site/app-cards.mp4    0.0    2.50  end-03
+# source                       start  len   caption
+ads/raw/y2-red.mp4             0.00   2.56  a2-01
+ads/raw/y2-red.mp4             2.56   3.07  a2-02
+ads/raw/y3-shock.mp4           0.45   4.71  a2-03
+ads/raw/y3-shock.mp4           5.16   3.53  a2-04
+ads/site/app-map.mp4           0.00   1.25  a2-05
+ads/site/app-map.mp4           1.25   5.55  end-01
+ads/site/app-map.mp4           6.80   2.42  end-02
+ads/site/app-cards.mp4         0.00   2.76  end-03

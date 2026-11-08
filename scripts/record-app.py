@@ -110,10 +110,10 @@ def main():
 
     # two separate files, not one clip: each ad puts a different number of
     # sentences over the map, and a shared cut point would land mid-sentence
-    zoom(shoot("map", RESULTS, MAP_ONLY), OUT / "app-map.mp4", 9.0,
+    zoom(shoot("map", RESULTS, MAP_ONLY), OUT / "app-map.mp4", 12.0,
          1.0, 1.34, 0.5, 0.45)
     pan(shoot("cards", None, CARDS_ONLY, tall=2000), OUT / "app-cards.mp4",
-        4.0, 0, 330)
+        4.5, 0, 360)
 
     shutil.rmtree(TMP, ignore_errors=True)
     for f in ("app-map.mp4", "app-cards.mp4"):

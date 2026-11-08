@@ -49,6 +49,28 @@ def main(argv):
     out = ROOT / "ads" / f"{name}-{voice}.mp4"
 
     beats, total = read_edl(name)
+
+    # one continuous reading, if there is one: the whole narration was spoken
+    # in a single pass, so it is laid down as a single track from the first
+    # word. Splitting it into pieces is what made the first attempt stutter.
+    whole = vodir / f"{name}.wav"
+    if whole.exists():
+        lead = json.loads((vodir / f"{name}.json").read_text(
+            encoding="utf-8")).get("_lead", 0.0)
+        fc = (f"[1:a]atrim=start={lead},asetpts=PTS-STARTPTS,"
+              f"volume={VOICE_DB}dB[vo]"
+              f";[0:a]volume={AMBIENCE_DB}dB[amb]"
+              ";[amb][vo]amix=inputs=2:normalize=0:duration=first,"
+              "loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(whole),
+             "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+             "-movflags", "+faststart", str(out)], check=True)
+        print(f"\n{out.name}  {total:.1f}s  {out.stat().st_size:,} bytes"
+              f"  ({voice}, one continuous take)")
+        return 0
+
     inputs, parts, over = ["-i", str(video)], [], []
     n = 1
     for b in beats:
